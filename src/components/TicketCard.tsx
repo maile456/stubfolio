@@ -378,13 +378,18 @@ export const TicketCard: React.FC<TicketCardProps> = ({
           {ticket.torn && (
             <div
               aria-label={`Stamped: ${ticket.stampText}`}
-              className="pointer-events-none absolute right-3 sm:right-5 top-1/2 z-20 -translate-y-1/2 -rotate-[11deg] rounded-md border-2 px-2 py-1 text-center opacity-85"
+              className={[
+                'pointer-events-none absolute z-20 -rotate-[11deg] rounded-md border-2 px-2 py-1 text-center opacity-85',
+                isRouteTicket
+                  ? 'left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2'
+                  : 'right-3 sm:right-5 top-1/2 -translate-y-1/2',
+              ].join(' ')}
               style={{
                 borderColor: palette.stamp,
                 color: palette.stamp,
                 backgroundColor: palette.isDark
                   ? 'rgba(0,0,0,0.16)'
-                  : 'rgba(255,255,255,0.22)',
+                  : 'rgba(255,255,255,0.28)',
               }}
             >
               <div

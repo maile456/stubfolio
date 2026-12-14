@@ -187,9 +187,9 @@ export const TicketInspectorModal: React.FC<TicketInspectorModalProps> = ({
                 : undefined
             }
           >
-            <div className={`flip-inner ${flipped ? 'is-flipped' : ''}`}>
+            <div className={`flip-inner min-h-[224px] ${flipped ? 'is-flipped' : ''}`}>
               {/* FRONT FACE */}
-              <div className="flip-face">
+              <div className="flip-face flex items-center min-h-[224px]">
                 <TicketCard ticket={ticket} interactive={false} />
               </div>
 
@@ -197,79 +197,52 @@ export const TicketInspectorModal: React.FC<TicketInspectorModalProps> = ({
               <div className="flip-face-back">
                 <form
                   onSubmit={handleSaveBackNote}
-                  className="h-full w-full rounded-[13px] border p-4 sm:p-5 flex flex-col justify-between overflow-y-auto"
+                  className="h-full w-full rounded-[13px] border p-3.5 sm:p-4 flex flex-col justify-between gap-2.5"
                   style={{
                     backgroundColor: palette.bg,
                     color: palette.ink,
                     borderColor: palette.border,
                   }}
                 >
-                  <div className="flex items-center justify-between gap-2 border-b pb-2" style={{ borderColor: palette.border }}>
+                  <div
+                    className="flex items-center justify-between gap-2 border-b pb-2"
+                    style={{ borderColor: palette.border }}
+                  >
                     <span
-                      className="font-mono-ticket text-[10px] font-semibold tracking-[0.14em] uppercase"
+                      className="font-mono-ticket text-[10px] font-semibold tracking-[0.12em] uppercase truncate"
                       style={{ color: palette.accent }}
                     >
                       {dict.inspector.backTitle}
                     </span>
-                    <span className="font-mono-ticket text-[10px]" style={{ color: palette.inkMuted }}>
-                      {ticket.serial}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-2.5">
-                    <div>
-                      <label className="block text-[10px] font-medium mb-1 opacity-75">
-                        <Users className="inline h-3 w-3 mr-1" />
-                        {dict.inspector.companionLabel}
-                      </label>
-                      <input
-                        type="text"
-                        value={companionDraft}
-                        onChange={(e) => setCompanionDraft(e.target.value)}
-                        className="w-full rounded-md border px-2.5 py-1 text-xs focus:outline-none"
-                        style={{
-                          backgroundColor: palette.bgSecondary,
-                          borderColor: palette.border,
-                          color: palette.ink,
-                        }}
-                      />
-                    </div>
-                    <div>
-                      <span className="block text-[10px] font-medium mb-1 opacity-75">
-                        {dict.inspector.ratingLabel}
-                      </span>
-                      <div className="flex items-center gap-1 py-1">
-                        {[1, 2, 3, 4, 5].map((starVal) => (
-                          <button
-                            key={starVal}
-                            type="button"
-                            onClick={() => setRatingDraft(starVal)}
-                            aria-label={`Rate ${starVal}`}
-                            className="cursor-pointer transition hover:scale-110"
-                          >
-                            <Star
-                              className="h-4 w-4"
-                              style={{
-                                color: palette.accent,
-                                fill: starVal <= ratingDraft ? palette.accent : 'transparent',
-                              }}
-                            />
-                          </button>
-                        ))}
-                      </div>
+                    <div className="flex items-center gap-1 shrink-0" aria-label={dict.inspector.ratingLabel}>
+                      {[1, 2, 3, 4, 5].map((starVal) => (
+                        <button
+                          key={starVal}
+                          type="button"
+                          onClick={() => setRatingDraft(starVal)}
+                          aria-label={`Rate ${starVal}`}
+                          className="cursor-pointer transition hover:scale-110"
+                        >
+                          <Star
+                            className="h-3.5 w-3.5"
+                            style={{
+                              color: palette.accent,
+                              fill: starVal <= ratingDraft ? palette.accent : 'transparent',
+                            }}
+                          />
+                        </button>
+                      ))}
                     </div>
                   </div>
 
-                  <div className="flex-1 flex flex-col">
-                    <label className="block text-[10px] font-medium mb-1 opacity-75">
-                      {dict.inspector.noteLabel}
-                    </label>
+                  <div className="flex-1 flex flex-col min-h-0">
                     <textarea
-                      rows={2}
+                      rows={3}
                       value={noteDraft}
                       onChange={(e) => setNoteDraft(e.target.value)}
                       placeholder={dict.inspector.notePlaceholder}
-                      className="w-full flex-1 resize-none rounded-md border px-2.5 py-1.5 text-xs leading-relaxed focus:outline-none font-serif-editorial"
+                      aria-label={dict.inspector.noteLabel}
+                      className="w-full flex-1 resize-none rounded-lg border px-3 py-2 text-xs leading-relaxed focus:outline-none font-serif-editorial"
                       style={{
                         backgroundColor: palette.bgSecondary,
                         borderColor: palette.border,
@@ -278,10 +251,26 @@ export const TicketInspectorModal: React.FC<TicketInspectorModalProps> = ({
                     />
                   </div>
 
-                  <div className="mt-2.5 flex justify-end">
+                  <div className="flex items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-1.5 flex-1 min-w-0">
+                      <Users className="h-3.5 w-3.5 shrink-0 opacity-65" />
+                      <input
+                        type="text"
+                        value={companionDraft}
+                        onChange={(e) => setCompanionDraft(e.target.value)}
+                        placeholder={dict.inspector.companionLabel}
+                        aria-label={dict.inspector.companionLabel}
+                        className="w-full max-w-[190px] rounded-md border px-2.5 py-1 text-xs focus:outline-none"
+                        style={{
+                          backgroundColor: palette.bgSecondary,
+                          borderColor: palette.border,
+                          color: palette.ink,
+                        }}
+                      />
+                    </div>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition hover:opacity-90 cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition hover:opacity-90 cursor-pointer"
                       style={{
                         backgroundColor: palette.accent,
                         color: palette.isDark ? '#1A1714' : '#FCFBF8',

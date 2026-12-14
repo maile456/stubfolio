@@ -486,10 +486,13 @@ export function drawTicketOnContext(
 
     // Rubber stamp when ticket is torn/admitted
     if (ticket.torn) {
+      const isRoute =
+        (ticket.category === 'flight' || ticket.category === 'transit') &&
+        Boolean(ticket.originCode && ticket.destinationCode);
       drawRubberStamp(
         ctx,
-        x + splitX - 115 * s,
-        y + h * 0.48,
+        isRoute ? x + splitX * 0.52 : x + splitX - 115 * s,
+        y + h * 0.5,
         ticket.stampText || 'ADMITTED',
         ticket.date,
         palette.stamp,
