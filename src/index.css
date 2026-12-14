@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-desk="gallery"] {
+    --desk-bg: #f5f1e8;
+    --desk-bg-pattern: rgba(120, 102, 80, 0.055);
+    --desk-surface: #fcfaf5;
+    --desk-surface-hover: #ffffff;
+    --desk-glass: rgba(245, 241, 232, 0.84);
+    --desk-ink: #1e1b18;
+    --desk-ink-muted: #6e655c;
+    --desk-border: rgba(30, 27, 24, 0.11);
+    --desk-border-strong: rgba(30, 27, 24, 0.2);
+    --desk-accent: #a85136;
+    --desk-accent-ink: #fcfaf5;
+    --desk-accent-soft: rgba(168, 81, 54, 0.1);
+    --desk-shadow: rgba(36, 26, 16, 0.14);
+  }
+
+  [data-desk="midnight"] {
+    --desk-bg: #141312;
+    --desk-bg-pattern: rgba(240, 224, 198, 0.045);
+    --desk-surface: #1d1b19;
+    --desk-surface-hover: #24211e;
+    --desk-glass: rgba(20, 19, 18, 0.85);
+    --desk-ink: #f3eee5;
+    --desk-ink-muted: #9e9588;
+    --desk-border: rgba(243, 238, 229, 0.11);
+    --desk-border-strong: rgba(243, 238, 229, 0.22);
+    --desk-accent: #dca85e;
+    --desk-accent-ink: #171512;
+    --desk-accent-soft: rgba(220, 168, 94, 0.14);
+    --desk-shadow: rgba(0, 0, 0, 0.45);
+  }
+
+  [data-desk="matcha"] {
+    --desk-bg: #e7ede4;
+    --desk-bg-pattern: rgba(36, 60, 44, 0.055);
+    --desk-surface: #f5f8f2;
+    --desk-surface-hover: #fbfcf9;
+    --desk-glass: rgba(231, 237, 228, 0.85);
+    --desk-ink: #1e2a22;
+    --desk-ink-muted: #5a6b5f;
+    --desk-border: rgba(30, 42, 34, 0.11);
+    --desk-border-strong: rgba(30, 42, 34, 0.22);
+    --desk-accent: #a84735;
+    --desk-accent-ink: #fafbf8;
+    --desk-accent-soft: rgba(168, 71, 53, 0.1);
+    --desk-shadow: rgba(20, 36, 26, 0.14);
+  }
+
+  [data-desk="silver"] {
+    --desk-bg: #e9ecee;
+    --desk-bg-pattern: rgba(24, 34, 48, 0.05);
+    --desk-surface: #f8f9fa;
+    --desk-surface-hover: #ffffff;
+    --desk-glass: rgba(233, 236, 238, 0.86);
+    --desk-ink: #181c20;
+    --desk-ink-muted: #5d6670;
+    --desk-border: rgba(24, 28, 32, 0.11);
+    --desk-border-strong: rgba(24, 28, 32, 0.22);
+    --desk-accent: #274775;
+    --desk-accent-ink: #f8f9fa;
+    --desk-accent-soft: rgba(39, 71, 117, 0.1);
+    --desk-shadow: rgba(18, 28, 40, 0.14);
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background-color: var(--desk-bg);
+    color: var(--desk-ink);
+    font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+}
+
+.font-mono-ticket {
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.desk-surface-bg {
+  background-color: var(--desk-bg);
+  background-image: radial-gradient(var(--desk-bg-pattern) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Tactile Ticket Physical Masking & Drop Shadow */
+.ticket-drop-shadow {
+  filter: drop-shadow(0 8px 18px var(--desk-shadow)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.06));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+}
+
+.ticket-drop-shadow:hover {
+  filter: drop-shadow(0 16px 30px var(--desk-shadow)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+}
+
+/* Semi-circle top-right and bottom-right cutouts on main body */
+.ticket-main-mask {
+  -webkit-mask-image:
+    radial-gradient(circle 9px at 100% 0, transparent 9px, #000 9.5px),
+    radial-gradient(circle 9px at 100% 100%, transparent 9px, #000 9.5px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 9px at 100% 0, transparent 9px, #000 9.5px),
+    radial-gradient(circle 9px at 100% 100%, transparent 9px, #000 9.5px);
+  mask-composite: intersect;
+}
+
+/* Semi-circle top-left and bottom-left cutouts on stub */
+.ticket-stub-mask {
+  -webkit-mask-image:
+    radial-gradient(circle 9px at 0 0, transparent 9px, #000 9.5px),
+    radial-gradient(circle 9px at 0 100%, transparent 9px, #000 9.5px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 9px at 0 0, transparent 9px, #000 9.5px),
+    radial-gradient(circle 9px at 0 100%, transparent 9px, #000 9.5px);
+  mask-composite: intersect;
+}
+
+/* Subtle paper fiber sheen overlay */
+.ticket-paper-grain {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 0);
+  background-size: 16px 16px, 24px 24px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* 3D Flip Utilities */
+.flip-scene {
+  perspective: 1400px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-16deg) scale(1.42);
+  }
+  70% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) rotate(-10deg) scale(0.96);
+  }
+  100% {
+    opacity: 0.86;
+    transform: translate(-50%, -50%) rotate(-11deg) scale(1);
+  }
+}
+
+.animate-stamp-slam {
+  animation: stamp-slam 280ms cubic-bezier(0.2, 0.9, 0.3, 1.15) forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--desk-border-strong);
+  border-radius: 999px;
+}
